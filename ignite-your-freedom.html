@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ignite Your Freedom, Free Live Masterclass</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold-dark: #9E7A2E;
+    --gold: #B8922F;
+    --gold-mid: #C9A84C;
+    --gold-light: #D4B96A;
+    --gold-pale: #E2CFA0;
+    --gold-wash: rgba(201, 168, 76, 0.08);
+    --gold-glow: rgba(201, 168, 76, 0.12);
+    --gold-border: rgba(201, 168, 76, 0.18);
+    --charcoal: #1C1C1E;
+    --charcoal-soft: #2E2E30;
+    --white: #FFFFFF;
+    --off-white: #FDFBF7;
+    --warm-white: #FBF8F2;
+    --cream: #F6F1E7;
+    --cream-deep: #EDE5D5;
+    --text-primary: #2C2A26;
+    --text-secondary: #6B655A;
+    --text-muted: #9C9487;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes goldShimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  @keyframes softDrift {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(10px, -6px); }
+    66% { transform: translate(-6px, 4px); }
+  }
+
+  .anim { opacity: 0; animation: fadeUp 0.7s ease-out forwards; }
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.15s; }
+  .d3 { animation-delay: 0.3s; }
+  .d4 { animation-delay: 0.45s; }
+  .d5 { animation-delay: 0.6s; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ═══════════════════════════════
+     HERO
+  ═══════════════════════════════ */
+  .hero {
+    min-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px 40px;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(201, 168, 76, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 20% 80%, rgba(201, 168, 76, 0.04) 0%, transparent 50%),
+      linear-gradient(175deg, var(--white) 0%, var(--off-white) 40%, var(--cream) 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -8%;
+    right: -8%;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.07) 0%, transparent 60%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: softDrift 20s ease-in-out infinite;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+  }
+
+  .hero-logo {
+    width: min(480px, 85vw);
+    height: auto;
+    margin: 0 auto 36px;
+    display: block;
+  }
+
+  .hero-headline {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    max-width: 520px;
+    margin: 0 auto 32px;
+  }
+
+  .hero-date {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 20px;
+    margin-bottom: 36px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .hero-date span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── CTA ── */
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 18px 48px;
+    border-radius: 100px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow:
+      0 4px 20px rgba(158, 122, 46, 0.25),
+      0 1px 3px rgba(158, 122, 46, 0.12),
+      inset 0 1px 0 rgba(255,255,255,0.18);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+    animation: goldShimmer 4s ease-in-out infinite;
+  }
+
+  .cta-btn:hover {
+    background: linear-gradient(135deg, var(--gold-dark), #856520);
+    transform: translateY(-2px);
+    box-shadow:
+      0 8px 30px rgba(158, 122, 46, 0.3),
+      0 2px 6px rgba(158, 122, 46, 0.15),
+      inset 0 1px 0 rgba(255,255,255,0.18);
+  }
+
+  .cta-btn .arr {
+    transition: transform 0.3s ease;
+  }
+
+  .cta-btn:hover .arr {
+    transform: translateX(3px);
+  }
+
+  .hero-fine {
+    margin-top: 14px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ═══════════════════════════════
+     SHARED
+  ═══════════════════════════════ */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-border), rgba(201, 168, 76, 0.25), var(--gold-border), transparent);
+  }
+
+  .section-pad { padding: 72px 24px; }
+
+  .bg-cream {
+    background:
+      radial-gradient(ellipse at 40% 30%, rgba(201, 168, 76, 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(201, 168, 76, 0.07) 0%, transparent 50%),
+      linear-gradient(180deg, var(--cream-deep) 0%, var(--cream) 100%);
+  }
+
+  .bg-white {
+    background: var(--off-white);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, var(--gold), var(--gold-mid));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .ember-line {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    margin: 0 auto 28px;
+  }
+
+  /* ═══════════════════════════════
+     WHAT YOU'LL LEARN
+  ═══════════════════════════════ */
+  .learn-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .learn-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    font-weight: 400;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--gold-border);
+    border-radius: 10px;
+  }
+
+  .learn-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    margin-top: 8px;
+    box-shadow: 0 0 6px rgba(201, 168, 76, 0.3);
+  }
+
+  /* ═══════════════════════════════
+     THIS IS FOR YOU
+  ═══════════════════════════════ */
+  .for-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .for-card {
+    padding: 20px 22px;
+    background: var(--white);
+    border: 1px solid var(--gold-border);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .for-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201, 168, 76, 0.08);
+    border-color: var(--gold-mid);
+  }
+
+  .for-card .fc-icon {
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    margin-top: 1px;
+  }
+
+  /* ═══════════════════════════════
+     FINAL CTA + FORM
+  ═══════════════════════════════ */
+  .final-section {
+    padding: 72px 24px 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 40% 30%, rgba(201, 168, 76, 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(201, 168, 76, 0.07) 0%, transparent 50%),
+      linear-gradient(180deg, var(--cream-deep) 0%, var(--cream) 100%);
+  }
+
+  .final-section::before {
+    content: '';
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.06) 0%, transparent 55%);
+    pointer-events: none;
+    animation: softDrift 22s ease-in-out infinite;
+  }
+
+  .final-section .container { position: relative; z-index: 1; }
+
+  .final-date {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* ── Opt-in Card ── */
+  .optin-card {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--white);
+    border: 1px solid var(--gold-border);
+    border-radius: 20px;
+    padding: 44px 36px 40px;
+    box-shadow:
+      0 16px 50px rgba(0,0,0,0.04),
+      0 4px 16px rgba(201, 168, 76, 0.06),
+      inset 0 1px 0 rgba(255,255,255,0.9);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .optin-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-light));
+  }
+
+  .optin-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .optin-card .optin-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .ghl-form-container {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ghl-form-container iframe {
+    width: 100%;
+    min-height: 350px;
+    border: none;
+    border-radius: 8px;
+  }
+
+  .optin-fine {
+    margin-top: 14px;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── Footer ── */
+  footer {
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background: var(--off-white);
+    border-top: 1px solid rgba(201, 168, 76, 0.1);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .hero { padding: 50px 20px 30px; }
+    .hero-logo { width: min(340px, 90vw); }
+    .section-pad { padding: 56px 20px; }
+    .for-grid { grid-template-columns: 1fr; }
+    .optin-card { padding: 32px 22px 28px; }
+    .final-section { padding: 56px 20px 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <img src="IgniteLogo.png" alt="Ignite Your Freedom, Leverage and Legacy" class="hero-logo anim d1">
+
+    <p class="hero-headline anim d2">
+      A free live masterclass showing you exactly how everyday people are creating full-time income online, without needing a big following or any experience.
+    </p>
+
+    <div class="hero-date anim d3">
+      <span>📅 March 11, 2026</span>
+      <span>🕐 1 PM EST · 10 AM PST · 6 PM UK</span>
+    </div>
+
+    <a href="#register" class="cta-btn anim d4">
+      Reserve My Spot <span class="arr">→</span>
+    </a>
+    <p class="hero-fine anim d5">Free to attend · Limited seats</p>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════ WHAT YOU'LL LEARN ═══════ -->
+<section class="section-pad bg-cream" style="text-align:center;">
+  <div class="container">
+    <div class="ember-line reveal"></div>
+    <p class="section-eyebrow reveal">Inside the masterclass</p>
+    <h2 class="reveal">What You'll Discover</h2>
+
+    <ul class="learn-list reveal" style="text-align:left; max-width:520px; margin:24px auto 0;">
+      <li>
+        <span class="learn-dot"></span>
+        How high-ticket affiliate marketing works, in simple terms
+      </li>
+      <li>
+        <span class="learn-dot"></span>
+        The step-by-step path real people are using to create income online
+      </li>
+      <li>
+        <span class="learn-dot"></span>
+        Why you don't need a following, tech skills, or experience to start
+      </li>
+      <li>
+        <span class="learn-dot"></span>
+        How to know if this model is the right fit for your life
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════ WHO THIS IS FOR ═══════ -->
+<section class="section-pad bg-white" style="text-align:center;">
+  <div class="container">
+    <div class="ember-line reveal"></div>
+    <p class="section-eyebrow reveal">Is this for you?</p>
+    <h2 class="reveal">This Masterclass Is For You If…</h2>
+
+    <div class="for-grid reveal">
+      <div class="for-card">
+        <span class="fc-icon">✦</span>
+        You've been curious about building income online but don't know where to start
+      </div>
+      <div class="for-card">
+        <span class="fc-icon">✦</span>
+        You want something that fits around your actual life, not replaces it
+      </div>
+      <div class="for-card">
+        <span class="fc-icon">✦</span>
+        You're tired of sorting through endless options and just want clarity
+      </div>
+      <div class="for-card">
+        <span class="fc-icon">✦</span>
+        You're ready for a real starting point, not another rabbit hole
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════ FINAL CTA + FORM ═══════ -->
+<section class="final-section" id="register">
+  <div class="container">
+    <div class="ember-line reveal"></div>
+    <h2 class="reveal">Save Your Seat</h2>
+
+    <div class="final-date reveal">
+      📅 March 11, 2026 · 1 PM EST · 10 AM PST · 6 PM UK
+    </div>
+
+    <div class="optin-card reveal">
+      <h3>Join Us Live</h3>
+      <p class="optin-sub">Enter your details and we'll send you the masterclass link.</p>
+
+      <div class="ghl-form-container" id="ghl-form"></div>
+
+      <p class="optin-fine">Free Live Masterclass · Your info is safe and will never be shared.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 · All Rights Reserved · This site is not a part of the Facebook™ website or Facebook™ Inc.
+</footer>
+
+<script>
+/*
+ * ============================================
+ *  REP CONFIG — Add your reps here
+ * ============================================
+ *
+ *  Each rep gets a unique URL:
+ *    yoursite.com/ignite.html?rep=sarah
+ *
+ *  HOW TO ADD A REP:
+ *  1. Add an entry below with their slug and GHL iframe src URL
+ *  2. Share their link: yoursite.com/ignite.html?rep=theirname
+ *
+ *  GHL IFRAME SRC:
+ *  In GHL → Form → Share → Embed → copy the URL inside src="..."
+ *  Looks like: https://link.yourdomain.com/widget/form/XXXXXXXXX
+ */
+
+const REP_CONFIG = {
+  "sarah":    { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-SARAH" },
+  "jessica":  { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-JESSICA" },
+  "emily":    { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-EMILY" },
+  "rachel":   { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-RACHEL" },
+  "ashley":   { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-ASHLEY" },
+  "taylor":   { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-TAYLOR" },
+  "megan":    { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-MEGAN" },
+  "nicole":   { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-NICOLE" },
+  "amanda":   { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-AMANDA" },
+  "brittany": { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-BRITTANY" },
+  "lauren":   { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-LAUREN" },
+  "kayla":    { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-KAYLA" },
+  "natalie":  { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-NATALIE" },
+  "danielle": { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-DANIELLE" },
+  "christina":{ formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-CHRISTINA" },
+  "melissa":  { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-MELISSA" },
+  "heather":  { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-HEATHER" },
+  "tiffany":  { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-TIFFANY" },
+  "courtney": { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-COURTNEY" },
+  "aubrey":   { formSrc: "https://link.yourdomain.com/widget/form/PLACEHOLDER-AUBREY" }
+};
+
+// Default form when no ?rep= or unrecognized rep
+const DEFAULT_FORM_SRC = "https://link.yourdomain.com/widget/form/PLACEHOLDER-DEFAULT";
+
+// ── Form loader ──
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const repSlug = (params.get('rep') || '').toLowerCase().trim();
+  const container = document.getElementById('ghl-form');
+
+  const formSrc = (repSlug && REP_CONFIG[repSlug])
+    ? REP_CONFIG[repSlug].formSrc
+    : DEFAULT_FORM_SRC;
+
+  const iframe = document.createElement('iframe');
+  iframe.src = formSrc;
+  iframe.style.width = '100%';
+  iframe.style.minHeight = '350px';
+  iframe.style.border = 'none';
+  iframe.style.borderRadius = '8px';
+  iframe.setAttribute('scrolling', 'no');
+  iframe.setAttribute('loading', 'lazy');
+  iframe.setAttribute('title', 'Registration Form');
+  container.appendChild(iframe);
+
+  window.addEventListener('message', function(e) {
+    if (e.data && e.data.type === 'form-height') {
+      iframe.style.height = e.data.height + 'px';
+    }
+  });
+})();
+
+// ── Scroll reveal ──
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
